@@ -127,6 +127,16 @@ void CublasMMWrapper::setBiasDescriptor(void* bias)
         cublasLtMatmulDescSetAttribute(mOperationDesc, CUBLASLT_MATMUL_DESC_EPILOGUE, &epilogue, sizeof(epilogue)));
 }
 
+void CublasMMWrapper::setBiasDescriptor(void* bias)
+{
+    check_cuda_error(
+        cublasLtMatmulDescSetAttribute(mOperationDesc, CUBLASLT_MATMUL_DESC_BIAS_POINTER, &bias, sizeof(void*)));
+
+    cublasLtEpilogue_t epilogue = CUBLASLT_EPILOGUE_BIAS;
+    check_cuda_error(
+        cublasLtMatmulDescSetAttribute(mOperationDesc, CUBLASLT_MATMUL_DESC_EPILOGUE, &epilogue, sizeof(epilogue)));
+}
+
 void CublasMMWrapper::destroyDescriptors()
 {
     check_cuda_error(cublasLtMatmulDescDestroy(mOperationDesc));
